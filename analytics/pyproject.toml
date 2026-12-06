@@ -7,12 +7,12 @@ version = "0.1.0"
 requires-python = ">=3.14"
 
 dependencies = [
-    "fastapi",
-    "uvicorn",
-    "httpx",
-    "numpy",
-    "pandas",
-    "yfinance>=0.2.50",
+    "fastapi>=0.165.2,<0.166",
+    "uvicorn>=0.55.0,<0.56",
+    "httpx>=0.29.0,<0.30",
+    "numpy>=2.5.5,<3",
+    "pandas==3.0.5",
+    "yfinance>=1.8.0,<2",
 ]
 
 [project.scripts]
@@ -21,8 +21,8 @@ stockhub-update-market-data = "engine.jobs.update_market_daily:main"
 # 開発時にのみ使うライブラリ群
 [dependency-groups]
 dev = [
-    "pytest>=9.1.1",
-    "ruff>=0.16.3",
+    "pytest>=9.2.0,<10",
+    "ruff>=0.17.6,<0.18",
 ]
 
 [tool.pytest.ini_options]
