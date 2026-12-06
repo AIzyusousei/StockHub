@@ -1,4 +1,8 @@
-# Architecture
+# アーキテクチャ定義書
+
+本書では各構成要素の責務・依存方向・通信境界を定義する。
+実装時のディレクトリ構造は [DIRECTORY.md](DIRECTORY.md) に従う。
+構造上の制約を変更する前に、`docs/verification/Architecture/` に対応するテスト項目を定める。
 
 ## System
 
@@ -34,6 +38,7 @@ ControllerからDoma Entityを直接返さず、DTOへ変換して返す。
 株式データ取得・分析・計算を担当する。Market Overviewの日次バッチは、
 `yfinance`で日足データを取得し、Spring Boot内部APIへ送信する。
 AnalyticsはPostgreSQLへ直接接続しない。
+
 
 ## Notes
 - Frontendからdatabaseやstock data providerへ直接アクセスせず、backendを介する形とする。

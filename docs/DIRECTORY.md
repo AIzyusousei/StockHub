@@ -5,7 +5,7 @@
 - `frontend/`: Next.js
 - `backend/`: Spring Boot
 - `analytics/`: Python
-- `docs/`: 設計・仕様document
+- `docs/`: 仕様書・テスト項目書・開発用document
 
 
 
@@ -98,15 +98,61 @@ AnalyticsはDB接続用の`repositories/`を持たず、DBの読み書きはSpri
 
 ## docs
 
-- basic information: AGENTS.md
-- System Architecture: docs/english/ARCHITECTURE.md
-- Feature detail: docs/english/FEATURES.md
-- Database design: docs/english/DATABASE.md
-- API design: docs/english/API.md
-- Directory design: docs/english/DIRECTORY.md
-- 実装手順や実装用参照資料: docs/english/implements
-- 各機能の仕様書: docs/english/specification
-- 人間用のメモ: docs/engish/forHuman
+- [基本情報・開発手順](../AGENTS.md): `AGENTS.md`
+- [ディレクトリ構造](DIRECTORY.md): `docs/DIRECTORY.md`
+- `docs/specification/`: 仕様書を以下の6種類のディレクトリに分類して配置する。
+- `docs/verification/`: テスト項目書を以下の5種類のディレクトリに分類して配置する。
+- `docs/forHuman/`: 人間向けの運用・参照資料。[起動手順](forHuman/RUNBOOK.md)などを配置する。
+- `docs/memos/`: 検討メモ・過去の資料。仕様を確定する際は仕様書へ反映する。
+
+ディレクトリ名の大文字・小文字は以下の表記に合わせる。
+
+```text
+docs/
+├── specification/
+│   ├── Architecture/
+│   ├── backendAPI/
+│   ├── Database/
+│   ├── functional/
+│   ├── NonFunctional/
+│   └── UI/
+└── verification/
+    ├── API/
+    ├── Architecture/
+    ├── e2e/
+    ├── NonFunctional/
+    └── UI/
+```
+
+### 仕様書
+
+| 文書 | 配置先 | 定義する内容 |
+| --- | --- | --- |
+| 機能要件定義書 | `specification/functional/` | 機能の目的・振る舞い・受入条件 |
+| backendAPI定義書 | `specification/backendAPI/` | endpoint・request・response・エラー・認証認可 |
+| 画面定義書 | `specification/UI/` | 画面構成・表示項目・画面遷移・操作・状態 |
+| データベース定義書 | `specification/Database/` | table・column・制約・relation |
+| アーキテクチャ定義書 | `specification/Architecture/` | 各構成要素の責務・依存方向・通信境界 |
+| 非機能要件定義書 | `specification/NonFunctional/` | 性能・可用性・セキュリティ・運用などの要件と判定基準 |
+
+仕様書は上記の各ディレクトリ内で管理する。詳細が未定義の箇所は対象機能の実装前に補完する。
+
+### テスト項目書
+
+テスト項目書は上記の分類に対応する以下のディレクトリ内で管理する。
+
+| 文書 | 配置先 | 主に参照する仕様書・検証内容 |
+| --- | --- | --- |
+| API契約テスト項目書 | `verification/API/` | backendAPI定義書。request・response・status・エラー・認証認可の契約 |
+| E2Eテスト項目書 | `verification/e2e/` | 機能要件・画面・API・DB定義書。画面から保存・再表示までの業務シナリオ |
+| 非機能要件テスト項目書 | `verification/NonFunctional/` | 非機能要件定義書。測定条件・手順・判定基準 |
+| アーキテクチャテスト項目書 | `verification/Architecture/` | アーキテクチャ定義書。責務・依存方向・通信境界の遵守 |
+| UI操作テスト項目書 | `verification/UI/` | 画面・機能要件定義書。入力・validation・表示状態・操作・遷移 |
+
+テスト項目には、項目ID・対応する仕様の項目IDまたは見出し・前提条件・操作や入力・期待結果・検証方法（自動／手動）を記載する。
+E2Eでは複数の構成要素を通じた業務シナリオ、UI操作では画面内の個々の操作や表示状態を検証する。
+テストコードは `docs/verification/` に置かず、Frontend・Backend・Analyticsそれぞれの実装領域に配置する。
+開発の順序は [AGENTS.mdのDevelopment Workflow](../AGENTS.md#development-workflow) に従う。
 
 
 

@@ -1,0 +1,17 @@
+{
+	"nodes":[
+		{"id":"c0000eef51dd628e","type":"text","text":"","x":-900,"y":-300,"width":250,"height":60},
+		{"id":"b268ab43d33da676","type":"text","text":"ホーム画面","x":-940,"y":-720,"width":130,"height":60},
+		{"id":"7f15064cf5e05f6a","type":"text","text":"index作成画面","x":-1540,"y":-360,"width":250,"height":60},
+		{"id":"b60e0e6db3d11eac","type":"text","text":"ウォッチリスト画面","x":-1540,"y":-620,"width":250,"height":60},
+		{"id":"986e18f2841f900c","type":"text","text":"","x":-1000,"y":-440,"width":250,"height":60}
+	],
+	"edges":[
+		{"id":"1beda481beb1e3a2","fromNode":"7f15064cf5e05f6a","fromSide":"top","toNode":"b60e0e6db3d11eac","toSide":"bottom"},
+		{"id":"d74b5f28d0acf29b","fromNode":"b60e0e6db3d11eac","fromSide":"bottom","toNode":"7f15064cf5e05f6a","toSide":"top"},
+		{"id":"7a75534c9546033a","fromNode":"7f15064cf5e05f6a","fromSide":"right","toNode":"b268ab43d33da676","toSide":"left"},
+		{"id":"192627d28ecd8e04","fromNode":"b268ab43d33da676","fromSide":"left","toNode":"7f15064cf5e05f6a","toSide":"right"},
+		{"id":"2d32563bfb683ac6","fromNode":"986e18f2841f900c","fromSide":"top","toNode":"b268ab43d33da676","toSide":"bottom"},
+		{"id":"d5c5f02a36a56c53","fromNode":"b268ab43d33da676","fromSide":"bottom","toNode":"986e18f2841f900c","toSide":"top"}
+	]
+}
